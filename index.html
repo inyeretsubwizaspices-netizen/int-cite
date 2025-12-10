@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive JavaScript Website</title>
+
+    <style>
+        /* ---------- GLOBAL LAYOUT & THEME ---------- */
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #eef1f5;
+            color: #1e1e1e;
+            transition: 0.3s;
+        }
+
+        header {
+            background: linear-gradient(90deg, #253b80, #1b2c5e);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 30px;
+            letter-spacing: 1px;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        #themeBtn {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 50px;
+            background: white;
+            color: black;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #themeBtn:hover {
+            transform: scale(1.1);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* ---------- CARD CONTAINERS ---------- */
+        .card {
+            background: white;
+            padding: 25px 30px;
+            margin-bottom: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+            transition: 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .card h2 {
+            border-left: 5px solid #253b80;
+            padding-left: 10px;
+        }
+
+        /* ---------- FORM STYLING ---------- */
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        input {
+            width: 75%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #bfc7d1;
+            margin: 6px 0 15px;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            border-color: #253b80;
+            background: #f1f4ff;
+            outline: none;
+        }
+
+        /* ---------- BUTTONS ---------- */
+        button {
+            padding: 12px 20px;
+            background: #253b80;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1b2c5e;
+            transform: translateY(-2px);
+        }
+
+        /* ---------- DARK MODE ---------- */
+        .dark-mode {
+            background: #121212;
+            color: #ededed;
+        }
+
+        .dark-mode header {
+            background: black;
+            box-shadow: none;
+        }
+
+        .dark-mode .card {
+            background: #1e1e1e;
+            box-shadow: none;
+        }
+
+        .dark-mode input {
+            background: #2c2c2c;
+            color: white;
+            border: 1px solid #555;
+        }
+
+        /* ---------- IMAGE ---------- */
+        #mainImage {
+            border-radius: 12px;
+            transition: 0.4s;
+            cursor: pointer;
+        }
+
+        #mainImage:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        Interactive Website Project
+        <button id="themeBtn">☀ / 🌙</button>
+    </header>
+
+    <main>
+
+        <!-- FORM SECTION -->
+        <section class="card">
+            <h2>Sign Up</h2>
+
+            <form id="signupForm">
+                <label>Name:</label>
+                <input type="text" id="name">
+
+                <label>Email:</label>
+                <input type="text" id="email">
+
+                <label>Password:</label>
+                <input type="password" id="password">
+
+                <button type="button" id="submitBtn">Submit</button>
+            </form>
+
+            <p id="formMessage"></p>
+        </section>
+
+        <!-- TEXT CHANGE SECTION -->
+        <section class="card">
+            <h2>Interactive Text</h2>
+            <p id="changeText">Click the button to update this message.</p>
+            <button id="changeBtn">Change Text</button>
+        </section>
+
+        <!-- IMAGE SWITCH SECTION -->
+        <section class="card">
+            <h2>Interactive Image</h2>
+            <img id="mainImage" src="image1.jpg" width="300" alt="Interactive Image">
+            <p>Click the image to switch between two pictures.</p>
+        </section>
+
+    </main>
+
+    <script>
+        /* ---------- THEME SWITCHER ---------- */
+        document.getElementById("themeBtn").addEventListener("click", function () {
+            document.body.classList.toggle("dark-mode");
+        });
+
+        /* ---------- FORM VALIDATION ---------- */
+        document.getElementById("submitBtn").addEventListener("click", function () {
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value.trim();
+            const msg = document.getElementById("formMessage");
+
+            msg.style.fontWeight = "bold";
+
+            if (name === "" || email === "" || password === "") {
+                msg.style.color = "red";
+                msg.textContent = "Please complete all fields.";
+                return;
+            }
+
+            if (!email.includes("@") || !email.includes(".")) {
+                msg.style.color = "red";
+                msg.textContent = "Enter a valid email address.";
+                return;
+            }
+
+            if (password.length < 6) {
+                msg.style.color = "red";
+                msg.textContent = "Password must be at least 6 characters.";
+                return;
+            }
+
+            msg.style.color = "green";
+            msg.textContent = "Form submitted successfully!";
+        });
+
+        /* ---------- TEXT CHANGE ---------- */
+        document.getElementById("changeBtn").addEventListener("click", function () {
+            const text = document.getElementById("changeText");
+            text.style.opacity = 0;
+
+            setTimeout(() => {
+                text.textContent = "The message has now been updated!";
+                text.style.opacity = 1;
+            }, 300);
+        });
+
+        /* ---------- IMAGE SWITCH ---------- */
+        document.getElementById("mainImage").addEventListener("click", function () {
+            this.style.opacity = 0;
+
+            setTimeout(() => {
+                if (this.src.includes("image1.jpg")) {
+                    this.src = "image2.jpg";
+                } else {
+                    this.src = "image1.jpg";
+                }
+                this.style.opacity = 1;
+            }, 300);
+        });
+    </script>
+
+</body>
+</html>
